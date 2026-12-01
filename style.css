@@ -2654,3 +2654,149 @@ main,
     display: none;
   }
 }
+
+/* PREMIUM SLIM SIDE NAVIGATION */
+
+.side-navigation {
+  position: fixed;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  z-index: 1200;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  width: 57px;
+  padding: 10px 6px;
+
+  background: rgba(11, 17, 27, 0.94);
+  border: 1px solid rgba(126, 220, 207, 0.18);
+  border-radius: 10px;
+
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px);
+}
+
+/* Icon buttons */
+
+.side-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+
+  color: #b6c6d1;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.side-nav-link svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.9;
+}
+
+/* Hover */
+
+.side-nav-link:hover {
+  background: rgba(126, 220, 207, 0.13);
+  color: #7edccf;
+  transform: translateX(-2px);
+}
+
+/* Active icon */
+
+.side-nav-link.active {
+  background: #7edccf;
+  color: #081725;
+  box-shadow: 0 0 18px rgba(126, 220, 207, 0.35);
+}
+
+.side-nav-link.active:hover {
+  background: #a1f2e2;
+}
+
+/* Back to top separator */
+
+.side-nav-top {
+  margin-top: 8px;
+  border-top: 1px solid #304251;
+}
+
+/* Tooltip */
+
+.side-tooltip {
+  position: absolute;
+  right: calc(100% + 15px);
+  top: 50%;
+
+  padding: 8px 12px;
+  background: #172b3d;
+  border: 1px solid #36576a;
+  border-radius: 7px;
+
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) translateX(5px);
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.side-nav-link:hover .side-tooltip,
+.side-nav-link:focus-visible .side-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Smaller screen */
+
+@media (max-width: 1100px) {
+  .side-navigation {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-nav-link,
+  .side-tooltip {
+    transition: none;
+  }
+}
+/* Hide floating navigation on Home */
+.side-navigation {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+/* Show from About section onwards */
+.side-navigation.show-side-nav {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}

@@ -418,3 +418,72 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
   });
 })();
+
+
+/* ACTIVE SIDE NAVIGATION */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const links = document.querySelectorAll(
+    ".side-nav-link:not(.side-nav-top)"
+  );
+
+  const sections = document.querySelectorAll(
+    "main section[id]"
+  );
+
+  function updateActiveSection() {
+    let current = "home";
+
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <=
+          window.innerHeight * 0.45) {
+        current = section.id;
+      }
+    });
+
+    links.forEach(link => {
+      const active = link.getAttribute("href") === "#" + current;
+
+      link.classList.toggle("active", active);
+
+      if (active) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    updateActiveSection,
+    { passive: true }
+  );
+
+  updateActiveSection();
+});
+/* Show side navigation after Home section */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const sideNav = document.querySelector(".side-navigation");
+  const aboutSection = document.querySelector("#about");
+
+  if (!sideNav || !aboutSection) return;
+
+  function toggleSideNav() {
+    const aboutTop = aboutSection.getBoundingClientRect().top;
+
+    sideNav.classList.toggle(
+      "show-side-nav",
+      aboutTop <= window.innerHeight * 0.55
+    );
+  }
+
+  window.addEventListener("scroll", toggleSideNav, {
+    passive: true
+  });
+
+  window.addEventListener("resize", toggleSideNav);
+
+  toggleSideNav();
+});
