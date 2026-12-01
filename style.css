@@ -1880,3 +1880,777 @@ a:focus-visible {
   }
 }
 
+
+/* ORIGINAL PREMIUM HOME LAYOUT */
+
+.premium-hero .premium-hero-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 65px 5%;
+}
+
+.premium-hero .premium-eyebrow {
+  width: 100%;
+  text-align: center;
+  margin: 0 0 25px;
+}
+
+.premium-hero .premium-title {
+  width: 100%;
+  text-align: center;
+  margin: 0 0 42px;
+  line-height: 0.98;
+}
+
+.premium-hero .premium-title span {
+  display: block;
+}
+
+.premium-hero .premium-intro-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.premium-hero .premium-intro-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: 35px;
+}
+
+.premium-hero .premium-intro-top p {
+  width: 100%;
+  max-width: 680px;
+  margin: 0;
+}
+
+.premium-hero .premium-explore {
+  justify-self: end;
+}
+
+.premium-hero .premium-intro-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.premium-hero .premium-hero-monogram {
+  position: absolute;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .premium-hero .premium-hero-inner {
+    padding: 60px 5%;
+  }
+
+  .premium-hero .premium-title {
+    margin-bottom: 30px;
+  }
+
+  .premium-hero .premium-intro-top,
+  .premium-hero .premium-intro-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .premium-hero .premium-explore {
+    justify-self: start;
+  }
+}
+/* ===================================
+   SUBTLE INTERACTIVE ENHANCEMENTS
+   Original layout remains unchanged
+=================================== */
+
+/* Smooth section navigation */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* Subtle scroll reveal */
+.js-ready .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
+}
+
+.js-ready .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animated navigation underline */
+.nav-links a {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-links a.is-active {
+  color: #7edccf;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #7edccf;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.is-active::after {
+  width: 100%;
+}
+
+/* Smooth hover on cards */
+.skill-card,
+.education-card,
+.exp-content,
+.contact-card {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.skill-card:hover,
+.contact-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Improve keyboard accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #7edccf;
+  outline-offset: 4px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-ready .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   LIVE PORTFOLIO EFFECTS
+   Does not change the original layout
+========================================== */
+
+/* Smooth scrolling */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* Navigation active state */
+
+.nav-links a {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-links a.is-active {
+  color: #7edccf;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #7edccf;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.is-active::after {
+  width: 100%;
+}
+
+/* Reading progress */
+
+.page-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+#readingProgress {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #7edccf, #72a5ff);
+  box-shadow: 0 0 12px rgba(126, 220, 207, 0.4);
+}
+
+/* Scroll reveal effects */
+
+.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+.js-ready .reveal-on-scroll:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.js-ready .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+/* Back to top */
+
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  z-index: 999;
+  border: 1px solid #36566a;
+  border-radius: 14px;
+  background: #14283c;
+  color: #7edccf;
+  font-size: 24px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #203f52;
+}
+
+/* Accessibility */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #7edccf;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-ready .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   PREMIUM INTERACTIVE HOVER EFFECTS
+   Preserves the original portfolio layout
+========================================= */
+
+/* Education, Skills, Experience and Contact cards */
+
+.education-card,
+.skill-card,
+.exp-content,
+.contact-card {
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .education-card:hover,
+  .skill-card:hover,
+  .contact-card:hover {
+    transform: translateY(-7px);
+    border-color: #7edccf;
+    box-shadow:
+      0 18px 38px rgba(0, 0, 0, 0.22),
+      0 0 22px rgba(126, 220, 207, 0.12);
+  }
+
+  .exp-content:hover {
+    transform: translateX(6px);
+    border-color: #7edccf;
+    box-shadow:
+      0 18px 38px rgba(0, 0, 0, 0.22),
+      0 0 22px rgba(126, 220, 207, 0.12);
+  }
+
+  /* Skill tags */
+
+  .skill-tags span,
+  .exp-tags span,
+  .showcase-stack span {
+    transition:
+      background 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .skill-tags span:hover,
+  .exp-tags span:hover,
+  .showcase-stack span:hover {
+    background: #1c4049;
+    border-color: #7edccf;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  /* Project showcase */
+
+  .showcase-card {
+    transition:
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .showcase-card:hover {
+    border-color: #477887;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.22);
+  }
+
+  .mock-browser {
+    transition:
+      transform 0.4s ease,
+      box-shadow 0.4s ease;
+  }
+
+  .showcase-card:hover .mock-browser {
+    transform: rotate(0deg) translateY(-6px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .showcase-screenshot {
+    transition:
+      transform 0.35s ease,
+      border-color 0.35s ease;
+  }
+
+  .showcase-screenshot:hover {
+    transform: scale(1.035);
+    border-color: #7edccf;
+  }
+
+  /* Buttons */
+
+  .showcase-primary,
+  .contact-cta {
+    transition:
+      transform 0.25s ease,
+      background 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .showcase-primary:hover,
+  .contact-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(126, 220, 207, 0.18);
+  }
+
+  /* Profile photo */
+
+  .profile-image {
+    transition: transform 0.45s ease;
+  }
+
+  .about-image-wrap:hover .profile-image {
+    transform: scale(1.025);
+  }
+
+  /* Navigation */
+
+  .nav-links a {
+    transition: color 0.25s ease;
+  }
+
+  .nav-links a:hover {
+    color: #7edccf;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .education-card,
+  .skill-card,
+  .exp-content,
+  .contact-card,
+  .showcase-card,
+  .mock-browser,
+  .showcase-screenshot,
+  .profile-image,
+  .showcase-primary,
+  .contact-cta {
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   CONSISTENT PREMIUM HOVER EFFECTS
+   Keep original Navy & Mint layout
+========================================== */
+
+/* Shared smooth transitions */
+
+.education-card,
+.skill-card,
+.exp-content,
+.contact-card,
+.showcase-card,
+.premium-intro-card,
+.about-image-wrap {
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Desktop hover effects */
+
+@media (hover: hover) and (pointer: fine) {
+
+  /* Education cards */
+
+  .education-card:hover {
+    transform: translateY(-7px);
+    border-color: #7edccf;
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.3),
+      0 0 24px rgba(126, 220, 207, 0.15);
+  }
+
+  /* Skills cards */
+
+  .skill-card:hover {
+    transform: translateY(-7px);
+    border-color: #7edccf;
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.3),
+      0 0 24px rgba(126, 220, 207, 0.15);
+  }
+
+  /* Experience cards */
+
+  .exp-content:hover {
+    transform: translateY(-7px);
+    border-color: #7edccf;
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.3),
+      0 0 24px rgba(126, 220, 207, 0.15);
+  }
+
+  /* Contact cards */
+
+  .contact-card:hover {
+    transform: translateY(-7px);
+    border-color: #7edccf;
+    box-shadow:
+      0 18px 45px rgba(0, 0, 0, 0.3),
+      0 0 24px rgba(126, 220, 207, 0.15);
+  }
+
+  /* SkillBridge project */
+
+  .showcase-card:hover {
+    transform: translateY(-5px);
+    border-color: #7edccf;
+    box-shadow:
+      0 22px 55px rgba(0, 0, 0, 0.3),
+      0 0 25px rgba(126, 220, 207, 0.12);
+  }
+
+  /* Home information card */
+
+  .premium-intro-card:hover {
+    transform: translateY(-4px);
+    border-color: #7edccf;
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.25),
+      0 0 22px rgba(126, 220, 207, 0.1);
+  }
+
+  /* About photo */
+
+  .about-image-wrap:hover {
+    transform: translateY(-5px);
+  }
+
+  /* Tags */
+
+  .skill-tags span,
+  .exp-tags span,
+  .showcase-stack span {
+    transition:
+      color 0.25s ease,
+      background 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .skill-tags span:hover,
+  .exp-tags span:hover,
+  .showcase-stack span:hover {
+    color: #ffffff;
+    background: #1a3b49;
+    border-color: #7edccf;
+    transform: translateY(-3px);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .education-card,
+  .skill-card,
+  .exp-content,
+  .contact-card,
+  .showcase-card,
+  .premium-intro-card,
+  .about-image-wrap {
+    transition: none;
+  }
+}
+
+
+/* =========================================
+   FIX HOVER + SCROLL ANIMATION CONFLICT
+========================================= */
+
+/* Smooth movement after scroll reveal */
+
+.js-ready .education-card.reveal-on-scroll.is-visible,
+.js-ready .skill-card.reveal-on-scroll.is-visible,
+.js-ready .showcase-card.reveal-on-scroll.is-visible,
+.js-ready .contact-card.reveal-on-scroll.is-visible,
+.js-ready .exp-entry.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    opacity 0.35s ease;
+}
+
+/* Desktop mouse hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+  /* Education cards */
+  .js-ready .education-card.reveal-on-scroll.is-visible:hover {
+    transform: translateY(-8px);
+    border-color: #7edccf;
+    box-shadow:
+      0 20px 45px rgba(0, 0, 0, 0.28),
+      0 0 25px rgba(126, 220, 207, 0.16);
+  }
+
+  /* Skills cards */
+  .js-ready .skill-card.reveal-on-scroll.is-visible:hover {
+    transform: translateY(-8px);
+    border-color: #7edccf;
+    box-shadow:
+      0 20px 45px rgba(0, 0, 0, 0.28),
+      0 0 25px rgba(126, 220, 207, 0.16);
+  }
+
+  /* Projects */
+  .js-ready .showcase-card.reveal-on-scroll.is-visible:hover {
+    transform: translateY(-6px);
+    border-color: #7edccf;
+    box-shadow:
+      0 20px 45px rgba(0, 0, 0, 0.28),
+      0 0 25px rgba(126, 220, 207, 0.14);
+  }
+
+  /* Contact cards */
+  .js-ready .contact-card.reveal-on-scroll.is-visible:hover {
+    transform: translateY(-8px);
+    border-color: #7edccf;
+    box-shadow:
+      0 20px 45px rgba(0, 0, 0, 0.28),
+      0 0 25px rgba(126, 220, 207, 0.16);
+  }
+
+  /* Experience cards */
+  .js-ready .exp-entry.reveal-on-scroll.is-visible:hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .js-ready .reveal-on-scroll,
+  .js-ready .reveal-on-scroll.is-visible,
+  .js-ready .reveal-on-scroll.is-visible:hover {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   PREMIUM MOUSE-FOLLOWING AMBIENT GLOW
+   Does not change existing layouts
+========================================= */
+
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+
+  background: radial-gradient(
+    circle,
+    rgba(126, 220, 207, 0.13) 0%,
+    rgba(126, 220, 207, 0.07) 28%,
+    rgba(126, 220, 207, 0.02) 55%,
+    transparent 72%
+  );
+
+  filter: blur(22px);
+  opacity: 0;
+  transform: translate3d(-1000px, -1000px, 0);
+  will-change: transform, opacity;
+  transition: opacity 0.4s ease;
+}
+
+/* Keep content above ambient glow */
+
+.site-header,
+main,
+.footer {
+  position: relative;
+  z-index: 6;
+}
+
+/* Sections allow their background to remain unchanged */
+
+@media (max-width: 768px),
+       (hover: none),
+       (pointer: coarse) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+/* ==========================================
+   PREMIUM MOUSE TRACKING SPOTLIGHT
+========================================== */
+
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Light that follows the mouse */
+
+.spotlight-light {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+
+  background: radial-gradient(
+    320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(126, 220, 207, 0.17) 0%,
+    rgba(126, 220, 207, 0.08) 32%,
+    transparent 72%
+  );
+
+  transition: opacity 0.3s ease;
+}
+
+.spotlight-card:hover > .spotlight-light {
+  opacity: 1;
+}
+
+/* Subtle border lighting */
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover {
+    border-color: rgba(126, 220, 207, 0.75);
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.22),
+      0 0 24px rgba(126, 220, 207, 0.09);
+  }
+}
+
+/* Disable effects for touch and reduced motion */
+
+@media (hover: none), (pointer: coarse) {
+  .spotlight-light {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-light {
+    display: none;
+  }
+}

@@ -3,6 +3,9 @@
 <html lang="en">
 
 <head>
+
+  <link rel="stylesheet" href="style.css">
+
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
@@ -12,13 +15,22 @@
 
     <title>Dinusha Wijekoon | Portfolio</title>
 
-    <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="portfolio-enhancements.css">
 </head>
 
 <body>
 
+<div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+
+  <div class="page-progress" aria-hidden="true">
+  <span id="readingProgress"></span>
+</div>
+
     <!-- ================= NAVIGATION ================= -->
 
+    <div class="page-progress" aria-hidden="true">
+  <span id="readingProgress"></span>
+</div>
     <header class="site-header">
         <nav class="navbar" aria-label="Main navigation">
 
@@ -26,7 +38,17 @@
                 DW<span>.</span>
             </a>
 
-            <div class="nav-links">
+            <button class="mobile-menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-controls="primaryNav"
+        aria-expanded="false">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<div class="nav-links" id="primaryNav">
                 <a href="#home">HOME</a>
                 <a href="#about">ABOUT</a>
                 <a href="#education">EDUCATION</a>
@@ -51,76 +73,70 @@
 
         <!-- ================= HOME ================= -->
 
-        <section id="home" class="hero premium-hero">
+        
+<!-- HOME SECTION -->
+<section id="home" class="hero premium-hero">
 
-            <div class="premium-hero-inner">
+  <div class="premium-hero-inner">
 
-                <p class="premium-eyebrow">
-                    ICT UNDERGRADUATE
-                    <span class="eyebrow-dot">•</span>
-                    UNIVERSITY OF VAVUNIYA
-                </p>
+    <p class="premium-eyebrow">
+      ICT UNDERGRADUATE
+      <span class="eyebrow-dot">•</span>
+      UNIVERSITY OF VAVUNIYA
+    </p>
 
-                <h1 class="premium-title">
-                    <span>DINUSHA</span>
-                    <span>WIJEKOON</span>
-                </h1>
+    <h1 class="premium-title">
+      <span>DINUSHA</span>
+      <span>WIJEKOON</span>
+    </h1>
 
-                <!-- INFORMATION CARD -->
+    <div class="premium-intro-card">
 
-                <div class="premium-intro-card">
+      <div class="premium-intro-top">
 
-                    <div class="premium-intro-top">
+        <p>
+          An Information and Communication Technology
+          undergraduate at the University of Vavuniya,
+          passionate about technology, creative thinking,
+          and developing practical digital solutions.
+        </p>
 
-                        <p>
-                            An Information and Communication
-                            Technology undergraduate at the
-                            University of Vavuniya, passionate
-                            about technology, creative thinking,
-                            and developing practical digital
-                            solutions.
-                        </p>
+        <a href="#about" class="premium-explore">
+          EXPLORE MY JOURNEY
+          <span aria-hidden="true">↗</span>
+        </a>
 
-                        <a href="#about" class="premium-explore">
-                            EXPLORE MY JOURNEY
-                            <span aria-hidden="true">↗</span>
-                        </a>
+      </div>
 
-                    </div>
+      <div class="premium-intro-bottom">
 
-                    <!-- INFORMATION BAR -->
+        <div class="info-item">
+          <small>CURRENTLY</small>
+          <strong>BICT Undergraduate</strong>
+        </div>
 
-                    <div class="premium-intro-bottom">
+        <div class="info-item">
+          <small>FOCUS</small>
+          <strong>Technology & Web Development</strong>
+        </div>
 
-                        <div class="info-item">
-                            <small>CURRENTLY</small>
-                            <strong>BICT Undergraduate</strong>
-                        </div>
+        <div class="info-item">
+          <small>EDUCATION</small>
+          <strong>University of Vavuniya</strong>
+        </div>
 
-                        <div class="info-item">
-                            <small>FOCUS</small>
-                            <strong>Technology & Web Development</strong>
-                        </div>
+      </div>
 
-                        <div class="info-item">
-                            <small>EDUCATION</small>
-                            <strong>University of Vavuniya</strong>
-                        </div>
+    </div>
 
-                    </div>
+    <div class="premium-hero-monogram" aria-hidden="true">
+      DW
+    </div>
 
-                </div>
+  </div>
 
-                <!-- BACKGROUND INITIALS -->
+</section>
 
-                <div class="premium-hero-monogram"
-                     aria-hidden="true">
-                    DW
-                </div>
-
-            </div>
-
-        </section>
 
 
         <!-- ================= ABOUT ME ================= -->
@@ -672,10 +688,29 @@
   </div>
 </section>
 
+<button id="backToTop"
+        class="back-to-top"
+        type="button"
+        aria-label="Back to top">
+  ↑
+</button>
 
+
+
+<script src="portfolio-interactions.js" defer></script>
 
 
  </main>
+
+ <button
+  id="backToTop"
+  class="back-to-top"
+  type="button"
+  aria-label="Back to top">
+  ↑
+</button>
+
+<script src="portfolio-interactions.js" defer></script>
 
 
     <!-- ================= FOOTER ================= -->
