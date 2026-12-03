@@ -2800,3 +2800,98 @@ main,
   visibility: visible;
   pointer-events: auto;
 }
+
+
+/* PREMIUM CV DOWNLOAD BUTTON */
+
+.cv-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  margin-top: 22px;
+  padding: 14px 24px;
+
+  color: #081725;
+  background: #7edccf;
+  border: 1px solid #7edccf;
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.cv-download-btn:hover {
+  background: #a1f2e2;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(126, 220, 207, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-download-btn {
+    transition: none;
+  }
+
+  .cv-download-btn:hover {
+    transform: none;
+  }
+}
+
+/* PREMIUM NAVBAR CV BUTTON */
+
+.nav-cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 11px 18px;
+  border: 1px solid #7edccf;
+  border-radius: 10px;
+
+  color: #081725;
+  background: #7edccf;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  text-decoration: none;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.nav-cv-btn:hover {
+  background: #a1f2e2;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(126, 220, 207, 0.25);
+}
+
+@media (max-width: 768px) {
+  .nav-cv-btn {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-cv-btn {
+    transition: none;
+  }
+}
+
+/* PROJECT 02 — SAME DESIGN AS PROJECT 01 */
+
+.fixtrack-project {
+  margin-top: 32px;
+}

@@ -487,3 +487,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   toggleSideNav();
 });
+
+/* FixTrack mouse spotlight */
+
+document.querySelectorAll(".fixtrack-card").forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    const rect = card.getBoundingClientRect();
+
+    card.style.setProperty(
+      "--mx",
+      `${event.clientX - rect.left}px`
+    );
+
+    card.style.setProperty(
+      "--my",
+      `${event.clientY - rect.top}px`
+    );
+  });
+
+  card.addEventListener("pointerleave", () => {
+    card.style.setProperty("--mx", "50%");
+    card.style.setProperty("--my", "50%");
+  });
+});
