@@ -3035,3 +3035,72 @@ main,
 }
 
 
+/* PREMIUM HERO ENTRANCE ANIMATIONS */
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+.premium-eyebrow {
+  animation: heroReveal 0.8s ease-out both;
+}
+
+.premium-title {
+  animation: heroReveal 1s ease-out 0.2s both;
+}
+
+.premium-intro-card {
+  animation: heroReveal 1s ease-out 0.45s both;
+}
+
+/* Subtle animated background glow */
+
+.premium-hero::before {
+  animation: heroGlow 9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Mobile-friendly animations */
+
+@media (max-width: 768px) {
+  @keyframes heroReveal {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-eyebrow,
+  .premium-title,
+  .premium-intro-card,
+  .premium-hero::before {
+    animation: none !important;
+  }
+}
+
