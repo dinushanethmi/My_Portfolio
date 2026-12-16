@@ -3104,3 +3104,54 @@ main,
   }
 }
 
+/* FULL PAGE PREMIUM SCROLL REVEAL */
+
+.js-ready .reveal-on-scroll:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-ready .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Staggered cards */
+
+@media (min-width: 769px) {
+  .skill-card:nth-child(2n),
+  .education-card:nth-child(2n) {
+    transition-delay: 0.12s;
+  }
+
+  .skill-card:nth-child(3n) {
+    transition-delay: 0.2s;
+  }
+}
+
+/* Keep animations subtle on phones */
+
+@media (max-width: 768px) {
+  .js-ready .reveal-on-scroll:not(.is-visible) {
+    transform: translate3d(0, 16px, 0);
+  }
+}
+
+/* Respect accessibility settings */
+
+@media (prefers-reduced-motion: reduce) {
+  .js-ready .reveal-on-scroll,
+  .js-ready .reveal-on-scroll:not(.is-visible),
+  .js-ready .reveal-on-scroll.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
