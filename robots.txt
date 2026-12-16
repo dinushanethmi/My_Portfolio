@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dinushawijekoon.vercel.app/sitemap.xml
