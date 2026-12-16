@@ -2937,3 +2937,51 @@ main,
     transform: none;
   }
 }
+
+
+/* MOBILE NAVIGATION FIX */
+
+@media (max-width: 768px) {
+  .navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 5%;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .nav-cv-btn {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    order: 3;
+    width: 100%;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 12px 8px;
+    text-align: left;
+    font-size: 13px;
+  }
+
+  .premium-hero,
+  .premium-hero-inner,
+  .premium-intro-card {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
