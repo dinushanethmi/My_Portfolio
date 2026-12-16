@@ -1,7 +1,5 @@
 
-/* ==================================
-   PORTFOLIO INTERACTIVE FEATURES
-================================== */
+/* PORTFOLIO INTERACTIVE FEATURES*/
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -308,9 +306,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* =========================================
-   MOUSE FOLLOWING GLOW EFFECT
-========================================= */
+/*MOUSE FOLLOWING GLOW EFFECT */
 
 (() => {
   const glow = document.getElementById("cursorGlow");
@@ -369,9 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 
-/* ==========================================
-   INTERACTIVE CARD SPOTLIGHT
-========================================== */
+/*INTERACTIVE CARD SPOTLIGHT*/
 
 (() => {
   const canHover = window.matchMedia(
