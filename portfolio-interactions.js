@@ -504,3 +504,56 @@ document.querySelectorAll(".fixtrack-card").forEach((card) => {
     card.style.setProperty("--my", "50%");
   });
 });
+
+/* FULL PAGE SCROLL REVEAL */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    return;
+  }
+
+  const selectors = [
+    ".section-heading",
+    ".about-image-wrap",
+    ".about-content",
+    ".education-card",
+    ".skills-intro",
+    ".skill-card",
+    ".projects-heading",
+    ".showcase-card",
+    ".exp-entry",
+    ".contact-card",
+    ".footer"
+  ];
+
+  const elements = document.querySelectorAll(
+    selectors.join(", ")
+  );
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle(
+          "is-visible",
+          entry.isIntersecting
+        );
+      });
+    },
+    {
+      threshold: 0.08,
+      rootMargin: "0px 0px -25px 0px"
+    }
+  );
+
+  elements.forEach((element) => {
+    element.classList.add("reveal-on-scroll");
+    observer.observe(element);
+  });
+
+  document.body.classList.add("js-ready");
+});
+
