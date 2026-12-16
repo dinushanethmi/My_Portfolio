@@ -3155,3 +3155,34 @@ main,
   }
 }
 
+
+/* PREMIUM MINIMAL FOOTER */
+.footer {
+  padding: 28px 6%;
+  background: #081525;
+  border-top: 1px solid rgba(105, 217, 207, 0.22);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer span {
+  color: #a6b6c6;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  transition: color 0.3s ease;
+}
+
+.footer span:hover {
+  color: #69d9cf;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+    padding: 24px 16px;
+  }
+}
