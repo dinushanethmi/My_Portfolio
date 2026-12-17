@@ -3284,3 +3284,32 @@ main,
     transform: none;
   }
 }
+
+/* ===== HOME SECTION SPACING FIX ===== */
+
+@media (min-width: 769px) {
+  .premium-hero {
+    min-height: auto;
+    padding-top: 55px;
+    padding-bottom: 65px;
+  }
+
+  .premium-title {
+    margin-bottom: 30px;
+  }
+
+  .premium-eyebrow {
+    margin-bottom: 18px;
+  }
+}
+
+/* ===== SECTION SPACING ADJUSTMENT ===== */
+/* Home section is not changed */
+
+@media (min-width: 769px) {
+  main > section:not(#home) {
+    min-height: auto;
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+}
